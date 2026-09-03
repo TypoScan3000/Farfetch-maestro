@@ -9,7 +9,7 @@ from maestro_api.libs.utils import round_avg
 class RunMetricRepository:
     """
     RunMetric repository
-    Stores reusable queries over metrics tahty can be reused accross the project
+    Stores reusable queries over metrics that can be reused across the project
     """
 
     def group_responses(self, metrics, time_interval):
@@ -55,7 +55,7 @@ class RunMetricRepository:
         """
         Group metric based on `run_id`, `time_interval`, `show_labels`
         `run_id` - Filter metrics for specific run
-        `time_interval` - Group metrics by passed amout of seconds. Can have int values
+        `time_interval` - Group metrics by passed amount of seconds. Can have int values
             from 0 to 60. Grouping will be disabled once the value is '0'
         `show_labels` - Group metric by label. If this property not set 'label'
             will be set to None
@@ -120,7 +120,7 @@ class RunMetricRepository:
                 "latency_p50": round(metric["latency_p50"], 2),
                 "min_datetime": strftime(metric["min_datetime"]),
                 "max_datetime": strftime(metric["max_datetime"]),
-                # Counts should be devided by interval as shown as metric per sec
+                # Counts should be divided by interval as shown as metric per sec
                 "success_count": round_avg(metric["success_count"], time_interval),
                 "total_count": round_avg(metric["total_count"], time_interval),
                 "responses": self.group_responses(metric["responses"], time_interval),

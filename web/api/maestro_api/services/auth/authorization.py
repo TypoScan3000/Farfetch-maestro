@@ -58,7 +58,7 @@ class JWTAuthorization(object):
         Arg:
             token (str): The access token
             audience (str): user audience
-            algorithms (list): Argorythms used for decoding
+            algorithms (list): Algorithms used for decoding
 
         Returns:
             dict: The token claims
@@ -83,7 +83,7 @@ class JWTAuthorization(object):
             return chaims
         except jwt.ExpiredSignatureError as e:
             raise ExpiredAccessTokenError(
-                {"description": "The token as expired"}
+                {"description": "The token has expired"}
             ) from e
         except jwt.JWTClaimsError as e:
             raise UnauthorizedAccessError(

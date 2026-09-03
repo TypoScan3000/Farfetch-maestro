@@ -34,7 +34,7 @@ class DockerService:
     @staticmethod
     def client():
         # Configured to run it only locally
-        # We need to configure SHH client properly in order to get remote docker builds
+        # We need to configure SSH client properly in order to get remote docker builds
         return docker.from_env()
 
 

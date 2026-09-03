@@ -30,7 +30,7 @@ class RunController:
         return jsonify(run.to_dict())
 
     def get_one(self, run_id, user):
-        "Get Single Run run by ID"
+        "Get Single Run by ID"
 
         run = get_obj_or_404(Run, id=run_id)
 
@@ -86,7 +86,7 @@ class RunController:
         """
         Create new Run object based on run configuration ID
 
-        Run itself is fully independant instance that will be used everywhere without
+        Run itself is fully independent instance that will be used everywhere without
         `run_configuration`. Run configuration is used only as a template
         from where run object can be created.
         """

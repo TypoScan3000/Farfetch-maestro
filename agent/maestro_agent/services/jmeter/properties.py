@@ -40,7 +40,7 @@ class JmeterProperties:
 
     def init_properties(self):
         """
-        Build dict of properties based on overrideds priorities
+        Build dict of properties based on override priorities
         default properties -> environment properties -> custom properties
         """
         properties = self.default_properties.copy()
@@ -107,7 +107,7 @@ class JmeterProperties:
         )
 
         # By default parses hostname and tries to get number from there
-        # The value can be overriden by using environment variable
+        # The value can be overridden by using environment variable
         JMETER_PROPERTY_AGENT_NUMBER = os.environ.get(
             "JMETER_PROPERTY_AGENT_NUMBER", default_agent_number
         )
